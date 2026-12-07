@@ -2,7 +2,11 @@
 
 An interactive walkthrough of how a transaction (UPDATE + COMMIT) moves through the Oracle Database architecture.
 
-- `index.html`: step-by-step viewer. Open it in a browser; click the diagram or use the ‹ › buttons / arrow keys to move between steps.
+- `index.html`: the site, with two views switched from the top bar:
+  - **Transaction Flow**: step-by-step viewer. Click the diagram or use the ‹ › buttons / arrow keys to move between steps.
+  - **Architecture Poster**: one-page poster of the architecture (Turkish).
+
+Live: https://burakuysal8.github.io/oracle-db-arch/
 - `architecture.png`: the architecture diagram (instance, SGA, PGA, background processes, physical files).
 - `transaction-flow.gif`: the same 7 steps as an animated GIF.
 
