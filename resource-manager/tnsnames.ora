@@ -1,0 +1,34 @@
+# =============================================================================
+# Service bazlı connect string'ler.
+# RAC: HOST = SCAN adı.  Single instance: HOST = sunucu adı.
+# Application Continuity için Oracle'ın önerdiği timeout/retry ayarları kullanıldı.
+# =============================================================================
+
+OLTP =
+  (DESCRIPTION =
+    (CONNECT_TIMEOUT = 90)(RETRY_COUNT = 20)(RETRY_DELAY = 3)
+    (TRANSPORT_CONNECT_TIMEOUT = 3)
+    (ADDRESS_LIST =
+      (LOAD_BALANCE = ON)
+      (ADDRESS = (PROTOCOL = TCP)(HOST = prod-scan.corp.local)(PORT = 1521)))
+    (CONNECT_DATA = (SERVICE_NAME = OLTP_SVC)))
+
+# Data Guard varsa OLTP'ye ikinci bir ADDRESS_LIST olarak standby SCAN'i ekleyin:
+#   (ADDRESS_LIST = (LOAD_BALANCE = ON)
+#     (ADDRESS = (PROTOCOL = TCP)(HOST = dr-scan.corp.local)(PORT = 1521)))
+
+REPORT =
+  (DESCRIPTION =
+    (CONNECT_TIMEOUT = 90)(RETRY_COUNT = 20)(RETRY_DELAY = 3)
+    (TRANSPORT_CONNECT_TIMEOUT = 3)
+    (ADDRESS_LIST =
+      (LOAD_BALANCE = ON)
+      (ADDRESS = (PROTOCOL = TCP)(HOST = prod-scan.corp.local)(PORT = 1521)))
+    (CONNECT_DATA = (SERVICE_NAME = REPORT_SVC)))
+
+BATCH =
+  (DESCRIPTION =
+    (CONNECT_TIMEOUT = 60)(RETRY_COUNT = 5)(RETRY_DELAY = 5)
+    (ADDRESS_LIST =
+      (ADDRESS = (PROTOCOL = TCP)(HOST = prod-scan.corp.local)(PORT = 1521)))
+    (CONNECT_DATA = (SERVICE_NAME = BATCH_SVC)))
