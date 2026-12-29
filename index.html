@@ -342,7 +342,7 @@ function detail(i){
   '<p class="lead">'+esc(s.summary)+'</p>'+
   '<h2>Bu adımda</h2><ul class="pts">'+s.points.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
   (s.note?'<div class="note"><b>Dikkat:</b> '+s.note+'</div>':'')+
-  '<h2>Script</h2><div class="code"><div class="bar"><span>'+esc(s.file)+'</span><button type="button" id="rm-copy">Kopyala</button><a href="resource-manager/'+s.file+'" download>İndir</a></div><pre><code>'+hl(s.code,s.lang)+'</code></pre></div>'+
+  '<h2>Script</h2><div class="code"><div class="bar"><span>'+esc(s.file)+'</span><button type="button" id="rm-copy">Kopyala</button></div><pre><code>'+hl(s.code,s.lang)+'</code></pre></div>'+
   '<div class="pager">'+(p?'<a href="#rm-'+p.id+'"><small>← Önceki</small>'+esc(p.title)+'</a>':'<a href="#rm"><small>← Geri</small>Genel bakış</a>')+
   (n?'<a class="nx" href="#rm-'+n.id+'"><small>Sonraki →</small>'+esc(n.title)+'</a>':'')+'</div>';
 }
@@ -373,7 +373,7 @@ const CODE="-- =================================================================
 const m=document.getElementById('bulk-main');
 const box=(t,s)=>'<div class="box"><b>'+t+'</b><span>'+s+'</span></div>';
 const arr='<div class="arr" aria-hidden="true">→</div>';
-function codeBlock(id,file,src,dl){return '<div class="code"><div class="bar"><span>'+file+'</span><button type="button" data-copy="'+id+'">Kopyala</button>'+(dl?'<a href="'+dl+'" download>İndir</a>':'')+'</div><pre><code>'+window.rmHL(src,'sql')+'</code></pre></div>'}
+function codeBlock(id,file,src){return '<div class="code"><div class="bar"><span>'+file+'</span><button type="button" data-copy="'+id+'">Kopyala</button></div><pre><code>'+window.rmHL(src,'sql')+'</code></pre></div>'}
 m.innerHTML=
 '<p class="eyebrow">Oracle Database · PL/SQL</p>'+
 '<h1>Bulk Update: BULK COLLECT + FORALL + ara commit</h1>'+
@@ -391,7 +391,7 @@ m.innerHTML=
 '<h2>Hesabın SQL karşılığı</h2>'+codeBlock('calc','hesaplama.sql',CALC)+
 '<h2>Akış</h2><div class="flow">'+[box('Statistics','avg_row_len, block_size, mbrc'),box('counter','satır / block × mbrc'),box('OPEN cursor','SELECT ROWID, yeni değer'),box('BULK COLLECT','LIMIT counter'),box('FORALL','UPDATE … WHERE ROWID'),box('COMMIT','her batch sonunda')].join(arr)+'</div>'+
 '<p class="small">FETCH boş dönene kadar BULK COLLECT → FORALL → COMMIT döngüsü tekrarlanır.</p>'+
-'<h2>PL/SQL kodu</h2>'+codeBlock('code','bulk_update_commit.sql',CODE,'plsql/bulk_update_commit.sql')+
+'<h2>PL/SQL kodu</h2>'+codeBlock('code','bulk_update_commit.sql',CODE)+
 '<h2>Nasıl çalışır</h2><ul class="pts">'+
  '<li><code>FETCH … BULK COLLECT … LIMIT l_counter</code> her turda en fazla counter kadar satırı memory\'ye çeker; <code>FORALL</code> hepsini tek context switch ile update eder, ardından <code>COMMIT</code>. Yani her counter satırda bir commit.</li>'+
  '<li>Block size tablonun tablespace\'inden okunur; partitioned tablolarda <code>db_block_size</code> kullanılır.</li>'+
