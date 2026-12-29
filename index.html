@@ -111,9 +111,6 @@ header.top a:focus-visible{outline:3px solid #E09A00;outline-offset:2px}
 :is(#rm,#bulk) .pager a:hover{border-color:var(--gold)}
 :is(#rm,#bulk) .pager small{display:block;color:var(--muted);font-size:12px}
 :is(#rm,#bulk) .pager .nx{text-align:right;margin-left:auto}
-:is(#rm,#bulk) .dl{display:flex;flex-wrap:wrap;gap:8px}
-:is(#rm,#bulk) .dl a{font-size:14px;color:var(--ink);padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);text-decoration:none}
-:is(#rm,#bulk) .dl a:hover{border-color:var(--gold)}
 @media(max-width:900px){:is(#rm,#bulk) .rm{grid-template-columns:minmax(0,1fr)}:is(#rm,#bulk) .rm-side{display:none}}
 @media(max-width:600px){header.top a{padding:0 9px;font-size:14px}}
 
@@ -331,8 +328,7 @@ function overview(){
   '<tr><td>diğer</td><td>OTHER_GROUPS</td><td>%5, en fazla %20</td><td>%5</td></tr></tbody></table></div>'+
   '<h2>Plan takvimi (hafta içi)</h2><div class="timeline"><div class="t-night" style="flex:7">NIGHT_PLAN</div><div class="t-day" style="flex:13">DAYTIME_PLAN</div><div class="t-night" style="flex:4">NIGHT</div></div>'+
   '<div class="ticks"><span>00:00</span><span>07:00</span><span>20:00</span><span>24:00</span></div><p class="small">Hafta sonu gün boyu NIGHT_PLAN aktiftir. Geçişleri Scheduler window\'ları yapar (adım 3).</p>'+
-  '<h2>Adımlar</h2><div class="cards">'+ST.map(s=>'<a class="card" href="#rm-'+s.id+'"><span class="badge" style="align-self:flex-start">'+s.id+'</span><h3>'+esc(s.title)+'</h3><p>'+esc(s.summary)+'</p><span class="go">Adımı aç →</span></a>').join('')+'</div>'+
-  '<h2>Dosyalar</h2><div class="dl">'+ST.map(s=>'<a href="resource-manager/'+s.file+'" download>'+s.file+'</a>').join('')+'<a href="resource-manager/README.md">README.md</a></div>';
+  '<h2>Adımlar</h2><div class="cards">'+ST.map(s=>'<a class="card" href="#rm-'+s.id+'"><span class="badge" style="align-self:flex-start">'+s.id+'</span><h3>'+esc(s.title)+'</h3><p>'+esc(s.summary)+'</p><span class="go">Adımı aç →</span></a>').join('')+'</div>';
 }
 function detail(i){
   const s=ST[i],p=ST[i-1],n=ST[i+1];

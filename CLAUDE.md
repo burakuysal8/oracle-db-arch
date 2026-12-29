@@ -18,7 +18,7 @@ Live: https://burakuysal8.github.io/oracle-db-arch/
 - `resource-manager/*` (except its README) is embedded in `index.html` as JSON in `<script id="rm-data">`.
 - `plsql/bulk_update_commit.sql` is embedded in the Bulk Update view.
 
-The site shows the embedded copy, and the Resource Manager overview links to the files. Change both in the same commit. If a limit or plan value changes, also update the tables in `resource-manager/README.md` and in the `overview()` function.
+The site shows only the embedded copy and does not link to the files. Change both in the same commit. If a limit or plan value changes, also update the tables in `resource-manager/README.md` and in the `overview()` function.
 
 ## Editing
 - Each view is a `<section class="view">`, routed by URL hash in `route()`: `#step-N`, `#poster`, `#rm`, `#rm-<id>`, `#bulk`. Keep existing links working. A new view needs its section, a top bar entry, a case in `route()` and a line in `README.md`.
