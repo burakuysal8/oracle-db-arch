@@ -136,10 +136,27 @@ header.top a:focus-visible{outline:3px solid #E09A00;outline-offset:2px}
 #bulk .kpi.main small{color:#14213D}
 @media(max-width:700px){header.top{overflow-x:auto}header.top a{padding:0 8px;font-size:13.5px}}
 </style>
+<style>html{visibility:hidden}html::before{content:"Bu sayfa yalnızca yayınlandığı adreste açılır.";visibility:visible;position:fixed;top:40px;left:40px;font:18px sans-serif}</style>
 <script>
 // Salt okunur kilit: seçme, kopyalama, sağ tık, sürükleme, kaydetme ve yazdırma kapalı.
 // Yazı alanları (input, textarea) ve sayfanın kendi "Kopyala" düğmeleri çalışmaya devam eder.
+// Sayfa <head>'inde bu script'ten önce şu stil durur; içeriği yalnızca bu script, web adresinden açılınca gösterir:
+// <style>html{visibility:hidden}html::before{content:"Bu sayfa yalnızca yayınlandığı adreste açılır.";visibility:visible;position:fixed;top:40px;left:40px;font:18px sans-serif}</style>
 (() => {
+  if (!/^https?:$/.test(location.protocol)) { // bilgisayara kaydedilmiş kopya
+    const sil = () => document.body && document.body.replaceChildren();
+    sil(); addEventListener('DOMContentLoaded', sil); addEventListener('load', sil);
+    return;
+  }
+  // Kaydedilen kopyaya geçmemesi için stil HTML'e yazılmaz
+  const goster = 'html{visibility:visible}html::before{content:none}';
+  try {
+    const s = new CSSStyleSheet(); s.replaceSync(goster);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, s];
+  } catch (e) {
+    const s = document.createElement('style'); document.head.appendChild(s);
+    goster.match(/[^}]+}/g).forEach(k => s.sheet.insertRule(k, s.sheet.cssRules.length));
+  }
   const css = document.createElement('style');
   css.textContent = `
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}

@@ -25,4 +25,4 @@ The site shows the embedded copy, and the Resource Manager overview links to the
 - Page text is Turkish with technical terms in English (consumer group, buffer cache, commit). The Transaction Flow view is in English.
 - `index.html` has very long lines: search and read ranges, and make targeted edits instead of rewriting the file.
 - Target version is Oracle 19c, compatible with 21c/23ai. Scripts must state where they run (PDB or CDB$ROOT, which user).
-- Preview: open `index.html` in a browser, and check every view after a change.
+- Preview: run `python -m http.server` and open http://localhost:8000. The read-only lock keeps the page hidden when it is opened as a file. Check every view after a change.
